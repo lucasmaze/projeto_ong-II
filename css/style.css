@@ -1,0 +1,231 @@
+/* === VARIÁVEIS DE DESIGN SYSTEM === */
+:root {
+  /* Cores principais */
+  --cor-primaria: #2e7d32;
+  --cor-secundaria: #66bb6a;
+  --cor-destaque: #1b5e20;
+  --cor-fundo: #f5f5f5;
+  --cor-texto: #333;
+  --cor-neutra: #ccc;
+  --cor-erro: #e53935;
+  --cor-sucesso: #43a047;
+
+  /* Tipografia (5 tamanhos) */
+  --t1: 2.5rem;
+  --t2: 2rem;
+  --t3: 1.5rem;
+  --t4: 1rem;
+  --t5: 0.875rem;
+
+  /* Espaçamentos (8px base) */
+  --e1: 8px;
+  --e2: 16px;
+  --e3: 24px;
+  --e4: 32px;
+  --e5: 48px;
+  --e6: 64px;
+}
+
+/* === ESTILO GERAL === */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+/* === CABEÇALHO === */
+header {
+  background-color: var(--cor-primaria);
+  color: white;
+  padding: var(--e2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+header h1 {
+  font-size: var(--t2);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: var(--e2);
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+
+nav a:hover {
+  background-color: var(--cor-secundaria);
+}
+
+/* === MENU HAMBÚRGUER (RESPONSIVO) === */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: 2px solid white;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+
+/* === ÁREA PRINCIPAL === */
+main {
+  padding: var(--e4);
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* === GRID GERAL (12 colunas) === */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--e3);
+}
+
+/* === CARDS === */
+.card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: var(--e3);
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.card h3 {
+  margin-top: var(--e2);
+  font-size: var(--t3);
+}
+
+/* === BOTÕES === */
+button, .btn {
+  background-color: var(--cor-primaria);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover, .btn:hover {
+  background-color: var(--cor-secundaria);
+}
+
+button:disabled {
+  background-color: var(--cor-neutra);
+  cursor: not-allowed;
+}
+
+/* === FORMULÁRIOS === */
+form {
+  background: white;
+  padding: var(--e4);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  max-width: 600px;
+  margin: auto;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: var(--e2);
+  border: 1px solid var(--cor-neutra);
+  border-radius: 5px;
+  margin-bottom: var(--e3);
+}
+
+input:focus {
+  outline: 2px solid var(--cor-secundaria);
+}
+
+/* === ALERTAS E FEEDBACK === */
+.alert {
+  padding: var(--e2);
+  border-radius: 5px;
+  margin-bottom: var(--e2);
+}
+
+.alert.sucesso {
+  background-color: #e8f5e9;
+  color: var(--cor-sucesso);
+}
+
+.alert.erro {
+  background-color: #ffebee;
+  color: var(--cor-erro);
+}
+
+/* === BADGES / TAGS === */
+.badge {
+  background: var(--cor-secundaria);
+  color: white;
+  padding: 3px 8px;
+  border-radius: 20px;
+  font-size: var(--t5);
+}
+
+/* === RODAPÉ === */
+footer {
+  background-color: var(--cor-destaque);
+  color: white;
+  text-align: center;
+  padding: var(--e3);
+  margin-top: var(--e4);
+}
+
+/* === RESPONSIVIDADE === */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    display: none;
+    flex-direction: column;
+    background-color: var(--cor-primaria);
+    padding: var(--e2);
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  main {
+    padding: var(--e2);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
